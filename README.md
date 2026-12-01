@@ -221,7 +221,7 @@ very little cost compared with network requests.
 | Bonus | Status |
 |---|---|
 | Add a benchmark | Done (`BenchmarkRun`) |
-| Stop cleanly on Ctrl+C | Done (`signal.NotifyContext`; prints how many URLs were checked before the interrupt) |
+| Stop cleanly on Ctrl+C | Done, see Figure 7 (`signal.NotifyContext`; prints how many URLs were checked before the interrupt) |
 | Rewrite the pool with `errgroup.SetLimit` | Not done. `errgroup` lives in `golang.org/x/sync`, which is outside the standard-library-only core. |
 
 ---
@@ -283,6 +283,15 @@ go test '-bench=.' -benchmem
 ```
 
 ![Figure 6: Benchmark output](screenshots/06-bench.png)
+
+### Figure 7 (bonus): Clean stop on Ctrl+C
+Pressing Ctrl+C mid-run stops the tool immediately and reports how many URLs were checked. The URL in progress is reported as DOWN (interrupt), not TIMEOUT.
+
+```powershell
+.\urlcheck.exe -file urls.txt -workers 1 -timeout 10s
+```
+
+![Figure 7: Clean stop on Ctrl+C](screenshots/07-ctrl-c.png)
 
 ---
 
